@@ -1,4 +1,4 @@
-# Uterine_Tube_Comparitive_Atlas
+# Uterine_Tube_Comparative_Atlas
 The available code investigates the transcriptomic landscape of the human and mouse uterine tube, applies lineage trajectories, and maps sequencing data across species.
 
 ### Preprint Link:
@@ -9,7 +9,8 @@ The available code investigates the transcriptomic landscape of the human and mo
 +  `Mouse Seurat Object Preprocessing`: Prepocessing of mouse Seurat objects were completed previously. [GitHub](https://github.com/coulterr24/MouseTE_scRNA/tree/main/Data_Preprocessing)
 +  `Raw Mouse Data`: raw and processed scRNA-seq data for distal and proximal mouse uterine tubes. [GSE252786](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE252786)
 +  `Human Seurat and SAMap Objects`: completely processed objects for quick analysis of cell types within the human uterine tube. Additional SAMap files for comparison cross-species comparisons. [LINK](https://datadryad.org/) [active upon publication]
-+  `Raw Human Data`: raw and processed scRNA-seq data for our own samples mouse uterine tubes. [GSE324855](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi) [active upon publication]
++  `Raw Human Data`: raw and processed scRNA-seq data for our own samples of human uterine tubes. [GSE324855](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi) [active upon publication]
++  `Raw Injury Mouse Data`: raw and processed scRNA-seq data for distal mouse uterine tubes from paired samples 7 days after injury and uninjured counterparts. [GSE357945](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE357945)[active upon publication]
       #### Additional files were obtained from:
    +  Dinh et al [GSE151214](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE151214)
    +  Ulrich et al [GSE178101](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE178101)
