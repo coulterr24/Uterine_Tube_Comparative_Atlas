@@ -33,6 +33,8 @@ library(monocle3)
 
 library(tidyr)
 
+library(UCell)
+
 #### Mouse Pseudotime Objects and Analysis ####
 
 Distal_PHATE <- readRDS(file = "Distal_Epi_PHATE.rds" , refhook = NULL)
@@ -84,8 +86,8 @@ avg_phate_1 <- mean(phate_embeddings[pseudotime_vals == 0, 1])
 combined_data$Split_Pseudo <- ifelse(phate_embeddings[, 1] < avg_phate_1, -pseudotime_vals, pseudotime_vals)
 
 # Define Lineage #
-combined_data$lineage <- ifelse(combined_data$phate_1 < avg_phate_1, "Secretory",
-                                ifelse(combined_data$phate_1 > avg_phate_1, "Ciliogenic", "Progenitor"))
+combined_data$lineage <- ifelse(combined_data$Split_Pseudo < avg_phate_1, "Secretory",
+                                ifelse(combined_data$Split_Pseudo > avg_phate_1, "Ciliogenic"))
 
 
 # Pseudotime Values lower than avge PHATE_1 Embedding will be Negative to split lineages
@@ -93,7 +95,7 @@ combined_data$Split_Pseudo <- ifelse(phate_embeddings[, 1] < avg_phate_1, -pseud
 
 # Define Lineage #
 combined_data$lineage <- ifelse(combined_data$PHATE_1 < avg_phate_1, "Secretory",
-                                ifelse(combined_data$PHATE_1 > avg_phate_1, "Ciliogenic", "Progenitor"))
+                                ifelse(combined_data$PHATE_1 > avg_phate_1, "Ciliogenic"))
 
 
 Distal_PHATE$Pseudotime_Adj <- combined_data$Split_Pseudo
@@ -231,6 +233,53 @@ features <- c('Spdef' , 'Mif' ,
               "Prom1", "Foxj1" , "Dnah12" , "Cfap126",
               "Tppp3", "Fam183b")
 
+features <- c('Krt5' , 'Caly', 'Zranb3', 'Pifo',
+              'Ascl1' , 'Igf1r' , 'Insr',
+              'Igf1' , 'Igf2', 
+              "Igfbp1","Igfbp2","Igfbp3","Igfbp4","Igfbp5","Igfbp6",
+              'Pappa' , 'Pappa2')
+
+features <- c('Krt5' ,
+              'Igf1r' , 'Insr',
+              'Igf1' , 'Igf2', 
+              "Igfbp1","Igfbp2","Igfbp3","Igfbp4","Igfbp5","Igfbp6",
+              'Pappa' , 'Pappa2')
+
+features <- c('Krt5' ,
+              'Sting1' , 'Tnf',
+              'Trp53' , 'Trp73', 
+              "Cdkn1a","Cdkn2a",
+              "Bax","Bad","Bcl2l11","Bbc3","Pmaip1")
+
+features <- c('S100a16' ,'Pax8' , 'Trp73', 'Fam183b')
+
+DotPlot(Epi_Named,features = features)
+
+
+Krt5_pos <- WhichCells(Pseudotime_Lineage, expression = Krt5 > 0)
+Ascl1_pos <- WhichCells(Pseudotime_Lineage, expression = Ascl1 > 0)
+Igf1r_pos <- WhichCells(Pseudotime_Lineage, expression = Igf1r > 0)
+Insr_pos <- WhichCells(Pseudotime_Lineage, expression = Insr > 0)
+
+percentage_1 <- mean(Krt5_pos %in% Igf1r_pos) * 100
+percentage_2 <- mean(Krt5_pos %in% Insr_pos) * 100
+
+# Example dataset
+data <- data.frame(
+  group = c("Igf1r", "Igf1r", "Insr", "Insr"),
+  subgroup = c("Receptor Negative", "Receptor Positive", "Receptor Negative", "Receptor Positive"),
+  value = c((100-percentage_1), percentage_1, (100-percentage_2), percentage_2)
+)
+
+ggplot(data, aes(x = group, y = value, fill = subgroup, label = value)) +
+  geom_col() +
+  geom_text(position = position_stack(vjust = 0.5), color = "white")+
+  labs(y = "Percentage of Krt5+ cells") +
+  theme(
+    axis.text.x = element_text(size = 14, face = "bold"), # Increases label font
+    axis.title.x = element_text(size = 16)               # Increases title font
+  )
+
 
 time_ident <- SetIdent(Pseudotime_Lineage, value = Pseudotime_Lineage@meta.data$Bin)
 
@@ -298,6 +347,7 @@ figure <- ggplot(z_score1, aes(x, y, fill = z_score)) +
   theme(plot.title = element_blank(),
         plot.margin=unit(c(-0.5,1,1,1), "cm"))
 
+ggsave(filename = "Fig4g_mo_pseudotime_binned_FOR_BMES.pdf" , plot = figure , width = 18, height = 9, dpi =600)
 
 ggsave(filename = "Fig4g_mo_pseudotime_binned.pdf" , plot = figure , width = 18, height = 9, dpi =600)
 
@@ -481,6 +531,18 @@ features <- c('SPDEF' , 'MIF' ,
               "PROM1", "FOXJ1" , "DNAH12" , "CFAP126",
               "TPPP3", "FAM183A")
 
+
+features <- c('STING1' , 'TNF',
+              'TP53' , 'TP73', 
+              "CDKN1A","CDKN2A",
+              "BAX","BAD","BCL2L11","BBC3","PMAIP1")
+
+features <- c('S100A16' , 'PAX8', 'TP73', "FAM183A")
+
+DotPlot(Pseudotime_Lineage,features = features)
+
+
+
 time_ident <- SetIdent(Pseudotime_Lineage, value = Pseudotime_Lineage@meta.data$Bin)
 
 av.exp <- AverageExpression(time_ident, return.seurat = T)$RNA # Calculate Avg log normalized expression
@@ -546,6 +608,17 @@ figure <- ggplot(z_score1, aes(x, y, fill = z_score)) +
         axis.text.y = element_text(color = 'black', hjust = 1, size = 14, face = "bold.italic"))+
   theme(plot.title = element_blank(),
         plot.margin=unit(c(-0.5,1,1,1), "cm"))
+
+ggsave(filename = "Fig4g_hu_pseudotime_binned_FOR_BMES.pdf" , plot = figure , width = 18, height = 9, dpi =600)
+
+
+ggsave(filename = "Fig_ciliaSTING_hu_pseudotime_binned.pdf" , plot = figure , width = 18, height = 9, dpi =600)
+
+
+
+
+
+
 
 
 ggsave(filename = "Fig4g_hu_pseudotime_binned.pdf" , plot = figure , width = 18, height = 9, dpi =600)

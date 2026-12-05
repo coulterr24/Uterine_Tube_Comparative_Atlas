@@ -252,6 +252,7 @@ unfiltered_MT <- VlnPlot(LQ_Cells, features = c("percent.mt"), group.by = 'Sampl
 ggsave(filename = "FIGs2a_unfiltered_MT.pdf", plot = unfiltered_MT, width = 18, height = 9, dpi = 600)
 
 
+
 #### Supp Figure 2B ####
 
 unfiltered_nFeature <- VlnPlot(LQ_Cells, features = c("nFeature_RNA"), group.by = 'Sample.ID', pt.size = 0,
@@ -278,6 +279,7 @@ unfiltered_nCount <- VlnPlot(LQ_Cells, features = c("nCount_RNA"), group.by = 'S
   theme(axis.title.x = element_blank()) # Change object to visualize other samples
 
 ggsave(filename = "FIGs2c_unfiltered_nCount.pdf", plot = unfiltered_nCount, width = 12, height = 9, dpi = 600)
+
 
 
 #### Supp Figure 2D #### 

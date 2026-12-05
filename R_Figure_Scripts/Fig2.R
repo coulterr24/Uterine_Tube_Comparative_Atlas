@@ -71,7 +71,7 @@ Mo_Epi_Named <- subset(Mo_Epi_Named,
                                   "Ciliated 2"))
 
 
-
+table(Mo_Epi_Named$Sample)
 
 
 
@@ -107,6 +107,8 @@ Hu_Epi_Named@active.ident <- factor(x = Hu_Epi_Named@active.ident,
                                         "TPPP3+ Ciliated"))
 
 
+
+table(Hu_Epi_Named$Sample.ID)
 
 #### Figure 2A ####
 

@@ -149,6 +149,7 @@ UT_Named <- subset(UT_Named,
                                   'Mesothelial',
                                   'Luteal'))
 
+table(UT_Named$Sample)
 
 #### Fig 1C ####
 

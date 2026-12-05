@@ -110,8 +110,8 @@ Hu_Epi_Named@active.ident <- factor(x = Hu_Epi_Named@active.ident,
 
 
 
-hu_genes <- c('GAS5','EEF1B2','EEF2', 'MIF', 'KRT7', 'S100A16',  #Secretory_Corr
-           'UPK1A','ECRG4','GSTM1', 'GSTM2',  #Secretory_Adj
+hu_genes <- c('GAS5','EEF1B2','EEF2', 'MIF', 'S100A16',  #Secretory_Corr
+              'KRT7','UPK1A','ECRG4','GSTM1', 'GSTM2',  #Secretory_Adj
            'PAX8','ITGA6', #Literature Stem
            'ARHGAP26','ESR1','ARIH1','LAMC2', #Stem Corr
            'CRISP3','NRG3','GPC6', 'ROBO1', 'PLA2R1', #Stem Ad Hu
@@ -128,14 +128,11 @@ hu_genes <- c('GAS5','EEF1B2','EEF2', 'MIF', 'KRT7', 'S100A16',  #Secretory_Corr
            'FOXJ1','TP73', #Cilia 2 lit
            'CFAP299','CDHR3','DNAH12', #Cilia 1 Corr
            'FAM183A','TPPP3','PIFO','CAPSL' #Cilia 2 Corr
-           
-           
-           
 )
 
 
-mo_genes <- c('Gas5','Eef1b2','Eef2', 'Mif', 'Krt7', 'S100a16',  #Secretory_Corr
-           'Upk1a','Ecrg4','Gstm1', 'Gstm2',  #Secretory_Adj
+mo_genes <- c('Gas5','Eef1b2','Eef2', 'Mif', 'S100a16',  #Secretory_Corr
+              'Krt7', 'Upk1a','Ecrg4','Gstm1', 'Gstm2',  #Secretory_Adj
            'Pax8','Itga6', #Literature Stem
            'Arhgap26','Esr1','Arih1','Lamc2', #Stem Corr'
            'Crisp3','Nrg3','Gpc6', 'Robo1', 'Pla2r1',
@@ -152,9 +149,13 @@ mo_genes <- c('Gas5','Eef1b2','Eef2', 'Mif', 'Krt7', 'S100a16',  #Secretory_Corr
            'Foxj1','Trp73', #Lit Cilia
            'Cfap299','Cdhr3','Dnah2', #Cilia 1 Corr
            'Fam183b','Tppp3','Pifo','Capsl' #Cilia 2 Corr
-           
 )           
            
+
+mo_genes <- c('Itga6', 'Robo1', 'Mylk', 'Pla2r1' , 'Fn1')
+
+hu_genes <- c('ITGA6', 'ROBO1', 'MYLK', 'PLA2R1' , 'FN1')
+
 
 ## Mouse DP ##
 genes <- c( 'Fshr', 'Rhox8', 'Nr5a2', 'Cyp19a1','Hoxb9', 'Peg3', 'Ccn1', 'Wnt6')
@@ -189,7 +190,7 @@ all_dp <- DotPlot(object = Mo_Epi_Named,                    # Seurat object
 
 ggsave(filename = "20260311_Correlation_Dot_Plot_mouse.pdf", plot = all_dp, width = 8, height = 22, dpi = 600)
 
-
+ggsave(filename = "20261008_Analogous_Stem_Dot_Plot_mouse.pdf", plot = all_dp, width = 8, height = 6, dpi = 600)
 
 
 
@@ -227,6 +228,8 @@ all_dp <- DotPlot(object = Hu_Epi_Named,                    # Seurat object
 
 ggsave(filename = "20251223_Correlation_Dot_Plot_human.pdf", plot = all_dp, width = 8, height = 22, dpi = 600)
 
+
+ggsave(filename = "20261008_Analogous_Stem_Dot_Plot_human.pdf", plot = all_dp, width = 8, height = 6, dpi = 600)
 
 
 
