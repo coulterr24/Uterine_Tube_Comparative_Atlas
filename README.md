@@ -8,6 +8,7 @@ The available code investigates the transcriptomic landscape of the human and mo
 +  `Mouse Seurat Objects`: completely processed objects for quick analysis of cell types within the mouse uterine tube. [LINK](https://doi.org/10.5061/dryad.4mw6m90hm)
 +  `Mouse Seurat Object Preprocessing`: Prepocessing of mouse Seurat objects were completed previously. [GitHub](https://github.com/coulterr24/MouseTE_scRNA/tree/main/Data_Preprocessing)
 +  `Raw Mouse Data`: raw and processed scRNA-seq data for distal and proximal mouse uterine tubes. [GSE252786](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE252786)
++  `Raw Mouse Injury Data`: raw and processed scRNA-seq data for distal mouse uterine tubes day 7 after injury and uninjured counterparts. [GSE357945](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE357945) 
 +  `Human Seurat and SAMap Objects`: completely processed objects for quick analysis of cell types within the human uterine tube. Additional SAMap files for comparison cross-species comparisons. [LINK](https://datadryad.org/) [active upon publication]
 +  `Raw Human Data`: raw and processed scRNA-seq data for our own samples of human uterine tubes. [GSE324855](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE324855) [active upon publication]
 +  `Raw Injury Mouse Data`: raw and processed scRNA-seq data for distal mouse uterine tubes from paired samples 7 days after injury and uninjured counterparts. [GSE357945](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE357945)[active upon publication]
